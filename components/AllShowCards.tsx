@@ -1,12 +1,12 @@
 "use client";
 import { useEffect, useState } from "react";
-import ShowCard from "./ShowCard";
+import ShowCard, { type ShowCardShow } from "./ShowCard";
 import Grid from "@mui/material/Grid";
 import Container from "@mui/material/Container";
 
 export default function AllShowCards() {
-  const [shows, setShows] = useState([]);
-  const [error, setError] = useState(null);
+  const [shows, setShows] = useState<ShowCardShow[]>([]);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchShows = async () => {
@@ -18,7 +18,7 @@ export default function AllShowCards() {
         const data = await response.json();
         setShows(data);
       } catch (err) {
-        setError(err.message);
+        setError(err instanceof Error ? err.message : "Unknown error");
         console.error("Error fetching shows:", err);
       }
     };

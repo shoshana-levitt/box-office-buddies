@@ -13,9 +13,19 @@ import MenuItem from "@mui/material/MenuItem";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 
+export interface LoggedPerformance {
+  id: number;
+  date: string; // YYYY-MM-DD
+  time: string;
+  status: string | null;
+  purchaseMethod: string | null;
+}
+
 interface LogPerformanceDialogProps {
   showId: number;
   showName: string;
+  performance?: LoggedPerformance; // when set, edits instead of creating
+  onSaved?: () => void;
   onClose: () => void;
 }
 
@@ -30,12 +40,18 @@ function today() {
 export default function LogPerformanceDialog({
   showId,
   showName,
+  performance,
+  onSaved,
   onClose,
 }: LogPerformanceDialogProps) {
-  const [date, setDate] = React.useState(today);
-  const [time, setTime] = React.useState("evening");
-  const [isPreview, setIsPreview] = React.useState(false);
-  const [purchaseMethod, setPurchaseMethod] = React.useState("");
+  const [date, setDate] = React.useState(performance?.date ?? today);
+  const [time, setTime] = React.useState(performance?.time ?? "evening");
+  const [isPreview, setIsPreview] = React.useState(
+    performance?.status === "preview"
+  );
+  const [purchaseMethod, setPurchaseMethod] = React.useState(
+    performance?.purchaseMethod ?? ""
+  );
   const [saving, setSaving] = React.useState(false);
   const [saved, setSaved] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
@@ -46,8 +62,11 @@ export default function LogPerformanceDialog({
     setError(null);
 
     try {
-      const response = await fetch("/api/performances", {
-        method: "POST",
+      const url = performance
+        ? `/api/performances/${performance.id}`
+        : "/api/performances";
+      const response = await fetch(url, {
+        method: performance ? "PATCH" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           showId,
@@ -60,12 +79,17 @@ export default function LogPerformanceDialog({
 
       if (!response.ok) {
         const data = await response.json().catch(() => null);
-        setError(data?.error ?? "Failed to log performance");
+        setError(data?.error ?? "Failed to save performance");
         return;
       }
-      setSaved(true);
+      onSaved?.();
+      if (performance) {
+        onClose();
+      } else {
+        setSaved(true);
+      }
     } catch {
-      setError("Failed to log performance");
+      setError("Failed to save performance");
     } finally {
       setSaving(false);
     }
@@ -73,7 +97,9 @@ export default function LogPerformanceDialog({
 
   return (
     <Dialog open onClose={onClose} fullWidth maxWidth="xs">
-      <DialogTitle>Log {showName}</DialogTitle>
+      <DialogTitle>
+        {performance ? "Edit" : "Log"} {showName}
+      </DialogTitle>
       {saved ? (
         <>
           <DialogContent>
