@@ -27,6 +27,8 @@ export async function POST(request: Request) {
         locationName: body.locationName,
         locationAddress: body.locationAddress,
         isCurrentlyRunning: body.isCurrentlyRunning,
+        previewDate: body.previewDate ? new Date(body.previewDate) : null,
+        openingDate: body.openingDate ? new Date(body.openingDate) : null,
         closingDate: body.closingDate ? new Date(body.closingDate) : null,
         hasInPersonRush: body.hasInPersonRush,
       },

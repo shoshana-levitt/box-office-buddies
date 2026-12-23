@@ -52,6 +52,7 @@ model User {
   following        Follow[]              @relation("FollowingUser")
   followers        Follow[]              @relation("FollowedUser")
   showPreferences  UserShowPreference[]
+  performances     Performance[]
 
   @@map("users")
 }
@@ -86,11 +87,14 @@ model Show {
   locationName      String                @map("location_name")
   locationAddress   String                @map("location_address")
   isCurrentlyRunning Boolean              @map("is_currently_running")
+  previewDate       DateTime?             @map("preview_date")
+  openingDate       DateTime?             @map("opening_date")
   closingDate       DateTime?             @map("closing_date")
   hasInPersonRush   Boolean               @map("has_in_person_rush")
 
   // Relationships
   userPreferences   UserShowPreference[]
+  performances      Performance[]
 
   @@map("shows")
 }
@@ -110,4 +114,24 @@ model UserShowPreference {
   show               Show      @relation(fields: [showId], references: [id])
 
   @@map("user_show_preferences")
+}
+
+// A performance of a show that a user has attended
+model Performance {
+  id             Int      @id @default(autoincrement())
+  userId         String   @map("user_id")
+  showId         Int      @map("show_id")
+  date           DateTime @db.Date
+  time           String   // matinee or evening
+  status         String?  // preview, or null for a regular performance
+  purchaseMethod String?  @map("purchase_method") // lottery or rush
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  // Relationships
+  user           User     @relation(fields: [userId], references: [id])
+  show           Show     @relation(fields: [showId], references: [id])
+
+  @@index([userId])
+  @@index([showId])
+  @@map("performances")
 }

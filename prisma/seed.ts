@@ -4,6 +4,7 @@ const prisma = new PrismaClient();
 
 async function main() {
   // Clear existing records (optional)
+  await prisma.performance.deleteMany({});
   await prisma.userShowPreference.deleteMany({});
   await prisma.show.deleteMany({});
   await prisma.follow.deleteMany({});
