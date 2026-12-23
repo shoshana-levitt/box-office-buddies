@@ -1,11 +1,17 @@
 const TIMES = ["matinee", "evening"];
 const STATUSES = ["preview"];
 const PURCHASE_METHODS = ["lottery", "rush"];
+const PRECISION_BY_LENGTH: Record<number, string> = {
+  4: "year",
+  7: "month",
+  10: "day",
+};
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
 interface PerformanceDetails {
-  date: Date;
-  time: string;
+  date: Date | null;
+  datePrecision: string;
+  time: string | null;
   status: string | null;
   purchaseMethod: string | null;
 }
@@ -14,37 +20,82 @@ type ParseResult =
   | { data: PerformanceDetails; error?: never }
   | { data?: never; error: string };
 
-// Accepts only real calendar dates in YYYY-MM-DD format
-function parseDate(value: unknown) {
-  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+// Accepts a real calendar date that may be missing its day, or its month and
+// day: YYYY, YYYY-MM or YYYY-MM-DD
+function parsePartialDate(value: unknown) {
+  if (typeof value !== "string" || !/^\d{4}(-\d{2}){0,2}$/.test(value)) {
     return null;
   }
-  const date = new Date(`${value}T00:00:00.000Z`);
-  if (isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) {
+  const fullDate = value + "-01-01".slice(value.length - 4);
+  const date = new Date(`${fullDate}T00:00:00.000Z`);
+  if (isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== fullDate) {
     return null;
   }
-  return date;
+  return { date, datePrecision: PRECISION_BY_LENGTH[value.length] };
+}
+
+// The reverse of parsePartialDate: only the known part of a stored date
+export function toPartialDate(date: Date | null, datePrecision: string) {
+  if (!date) return null;
+  const length = { year: 4, month: 7 }[datePrecision] ?? 10;
+  return date.toISOString().slice(0, length);
+}
+
+interface SortablePerformance {
+  id: number;
+  showName: string;
+  date: string | null; // YYYY, YYYY-MM or YYYY-MM-DD
+  time: string | null;
+}
+
+// Most recent time of day first, unknown last
+function timeRank(time: string | null) {
+  return time === "evening" ? 0 : time === "matinee" ? 1 : 2;
+}
+
+// Sorts most recent first. Performances missing part of their date go at the
+// end of the period that is known (month, year, or the whole list), A to Z.
+export function comparePerformances(
+  a: SortablePerformance,
+  b: SortablePerformance
+) {
+  const aParts = a.date?.split("-") ?? [];
+  const bParts = b.date?.split("-") ?? [];
+  for (let i = 0; i < 3; i++) {
+    if (aParts[i] === bParts[i]) continue;
+    if (!aParts[i]) return 1;
+    if (!bParts[i]) return -1;
+    return bParts[i].localeCompare(aParts[i]);
+  }
+
+  const byTime = timeRank(a.time) - timeRank(b.time);
+  const byName = a.showName.localeCompare(b.showName, "en");
+  const isFullDate = aParts.length === 3;
+  return (isFullDate ? byTime || byName : byName || byTime) || b.id - a.id;
 }
 
 // Validates the user-editable fields of a performance
 export function parsePerformanceDetails(
   body: Record<string, any> // eslint-disable-line @typescript-eslint/no-explicit-any
 ): ParseResult {
-  const { time } = body;
+  const time = body.time || null;
   const status = body.status || null;
   const purchaseMethod = body.purchaseMethod || null;
-  const date = parseDate(body.date);
+  const parsedDate = body.date
+    ? parsePartialDate(body.date)
+    : { date: null, datePrecision: "day" };
 
-  if (!date) return { error: "Invalid date" };
+  if (!parsedDate) return { error: "Invalid date" };
+  const { date, datePrecision } = parsedDate;
   // One day of leeway, since the user's timezone may be ahead of the server's
-  if (date.getTime() > Date.now() + ONE_DAY_MS) {
+  if (date && date.getTime() > Date.now() + ONE_DAY_MS) {
     return { error: "Date cannot be in the future" };
   }
-  if (!TIMES.includes(time)) return { error: "Invalid time" };
+  if (time && !TIMES.includes(time)) return { error: "Invalid time" };
   if (status && !STATUSES.includes(status)) return { error: "Invalid status" };
   if (purchaseMethod && !PURCHASE_METHODS.includes(purchaseMethod)) {
     return { error: "Invalid purchase method" };
   }
 
-  return { data: { date, time, status, purchaseMethod } };
+  return { data: { date, datePrecision, time, status, purchaseMethod } };
 }

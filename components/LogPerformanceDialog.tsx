@@ -12,11 +12,12 @@ import FormControlLabel from "@mui/material/FormControlLabel";
 import MenuItem from "@mui/material/MenuItem";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
+import PartialDatePicker, { SHOW_EMPTY_OPTION } from "./PartialDatePicker";
 
 export interface LoggedPerformance {
   id: number;
-  date: string; // YYYY-MM-DD
-  time: string;
+  date: string | null; // YYYY, YYYY-MM or YYYY-MM-DD
+  time: string | null;
   status: string | null;
   purchaseMethod: string | null;
 }
@@ -29,14 +30,6 @@ interface LogPerformanceDialogProps {
   onClose: () => void;
 }
 
-// Today in the user's timezone, as YYYY-MM-DD
-function today() {
-  const now = new Date();
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  const day = String(now.getDate()).padStart(2, "0");
-  return `${now.getFullYear()}-${month}-${day}`;
-}
-
 export default function LogPerformanceDialog({
   showId,
   showName,
@@ -44,8 +37,8 @@ export default function LogPerformanceDialog({
   onSaved,
   onClose,
 }: LogPerformanceDialogProps) {
-  const [date, setDate] = React.useState(performance?.date ?? today);
-  const [time, setTime] = React.useState(performance?.time ?? "evening");
+  const [date, setDate] = React.useState(performance?.date ?? "");
+  const [time, setTime] = React.useState(performance?.time ?? "");
   const [isPreview, setIsPreview] = React.useState(
     performance?.status === "preview"
   );
@@ -70,8 +63,8 @@ export default function LogPerformanceDialog({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           showId,
-          date,
-          time,
+          date: date || null,
+          time: time || null,
           status: isPreview ? "preview" : null,
           purchaseMethod: purchaseMethod || null,
         }),
@@ -114,30 +107,22 @@ export default function LogPerformanceDialog({
           <DialogContent>
             <Stack spacing={2} sx={{ pt: 1 }}>
               {error && <Alert severity="error">{error}</Alert>}
+              <PartialDatePicker value={date} onChange={setDate} />
               <TextField
-                label="Date"
-                type="date"
-                required
-                value={date}
-                onChange={(event) => setDate(event.target.value)}
-                slotProps={{
-                  inputLabel: { shrink: true },
-                  htmlInput: { max: today() },
-                }}
-              />
-              <TextField
-                label="Time"
+                label="Time (optional)"
                 select
-                required
+                slotProps={SHOW_EMPTY_OPTION}
                 value={time}
                 onChange={(event) => setTime(event.target.value)}
               >
+                <MenuItem value="">Unknown</MenuItem>
                 <MenuItem value="matinee">Matinee</MenuItem>
                 <MenuItem value="evening">Evening</MenuItem>
               </TextField>
               <TextField
                 label="Purchase method (optional)"
                 select
+                slotProps={SHOW_EMPTY_OPTION}
                 value={purchaseMethod}
                 onChange={(event) => setPurchaseMethod(event.target.value)}
               >

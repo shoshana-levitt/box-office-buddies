@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
+import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardActions from "@mui/material/CardActions";
 import CardContent from "@mui/material/CardContent";
@@ -23,14 +24,37 @@ interface AttendedPerformancesProps {
   performances: AttendedPerformance[];
 }
 
-// Dates are calendar days, so format in UTC to avoid shifting to the day before
-function formatDate(date: string) {
-  return new Date(date).toLocaleDateString("en-US", {
-    timeZone: "UTC",
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+// Shows only the parts that are known, e.g. "October 2026 · Matinee"
+function formatWhen({ date, time }: AttendedPerformance) {
+  const parts: string[] = [];
+  if (date) {
+    // Format in UTC to avoid shifting to the day before
+    parts.push(
+      new Date(date).toLocaleDateString("en-US", {
+        timeZone: "UTC",
+        year: "numeric",
+        month: date.length >= 7 ? "long" : undefined,
+        day: date.length === 10 ? "numeric" : undefined,
+      })
+    );
+  }
+  if (time) parts.push(time === "matinee" ? "Matinee" : "Evening");
+  return parts.join(" · ");
+}
+
+// Groups by year, keeping the order the performances are already sorted in
+function groupByYear(performances: AttendedPerformance[]) {
+  const groups: { heading: string; performances: AttendedPerformance[] }[] = [];
+  for (const performance of performances) {
+    const heading = performance.date?.slice(0, 4) ?? "Date Not Logged";
+    const current = groups[groups.length - 1];
+    if (current?.heading === heading) {
+      current.performances.push(performance);
+    } else {
+      groups.push({ heading, performances: [performance] });
+    }
+  }
+  return groups;
 }
 
 export default function AttendedPerformances({
@@ -51,50 +75,60 @@ export default function AttendedPerformances({
           No shows logged yet
         </Typography>
       )}
-      <Stack spacing={2}>
-        {performances.map((performance) => {
-          const date = formatDate(performance.date);
-          const label = `${performance.showName}, ${date} ${performance.time}`;
-          return (
-            <Card
-              key={performance.id}
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-              }}
-            >
-              <CardContent>
-                <Typography variant="h6" component="h2">
-                  {performance.showName}
-                </Typography>
-                <Typography variant="body2" color="text.secondary">
-                  {date} ·{" "}
-                  {performance.time === "matinee" ? "Matinee" : "Evening"}
-                </Typography>
-              </CardContent>
-              <CardActions>
-                <Tooltip title="Edit">
-                  <IconButton
-                    aria-label={`Edit ${label}`}
-                    onClick={() => setEditing(performance)}
-                  >
-                    <EditIcon />
-                  </IconButton>
-                </Tooltip>
-                <Tooltip title="Remove">
-                  <IconButton
-                    aria-label={`Remove ${label}`}
-                    onClick={() => setRemoving(performance)}
-                  >
-                    <DeleteIcon />
-                  </IconButton>
-                </Tooltip>
-              </CardActions>
-            </Card>
-          );
-        })}
-      </Stack>
+      {groupByYear(performances).map((group) => (
+        <Box component="section" key={group.heading} sx={{ mb: 4 }}>
+          <Typography variant="h5" component="h2" gutterBottom>
+            {group.heading}
+          </Typography>
+          <Stack spacing={2}>
+            {group.performances.map((performance) => {
+              const when = formatWhen(performance);
+              const label = when
+                ? `${performance.showName}, ${when}`
+                : performance.showName;
+              return (
+                <Card
+                  key={performance.id}
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                  }}
+                >
+                  <CardContent>
+                    <Typography variant="h6" component="h3">
+                      {performance.showName}
+                    </Typography>
+                    {when && (
+                      <Typography variant="body2" color="text.secondary">
+                        {when}
+                      </Typography>
+                    )}
+                  </CardContent>
+                  <CardActions>
+                    <Tooltip title="Edit">
+                      <IconButton
+                        aria-label={`Edit ${label}`}
+                        onClick={() => setEditing(performance)}
+                      >
+                        <EditIcon />
+                      </IconButton>
+                    </Tooltip>
+                    <Tooltip title="Remove">
+                      <IconButton
+                        aria-label={`Remove ${label}`}
+                        onClick={() => setRemoving(performance)}
+                      >
+                        <DeleteIcon />
+                      </IconButton>
+                    </Tooltip>
+                  </CardActions>
+                </Card>
+              );
+            })}
+          </Stack>
+        </Box>
+      ))}
       {editing && (
         <LogPerformanceDialog
           showId={editing.showId}
@@ -107,7 +141,9 @@ export default function AttendedPerformances({
       {removing && (
         <RemovePerformanceDialog
           performanceId={removing.id}
-          description={`${removing.showName} on ${formatDate(removing.date)} (${removing.time})`}
+          description={[removing.showName, formatWhen(removing)]
+            .filter(Boolean)
+            .join(", ")}
           onRemoved={() => router.refresh()}
           onClose={() => setRemoving(null)}
         />

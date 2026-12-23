@@ -121,8 +121,9 @@ model Performance {
   id             Int      @id @default(autoincrement())
   userId         String   @map("user_id")
   showId         Int      @map("show_id")
-  date           DateTime @db.Date
-  time           String   // matinee or evening
+  date           DateTime? @db.Date // first day of the known month or year if only partly known
+  datePrecision  String   @default("day") @map("date_precision") // known part of date: year, month or day
+  time           String?  // matinee, evening, or null if unknown
   status         String?  // preview, or null for a regular performance
   purchaseMethod String?  @map("purchase_method") // lottery or rush
   createdAt      DateTime @default(now()) @map("created_at")
