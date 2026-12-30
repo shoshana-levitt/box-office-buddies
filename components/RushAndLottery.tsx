@@ -1,3 +1,4 @@
+import ShowLine from "@/components/ShowLine";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 
@@ -16,21 +17,11 @@ function countAll(shows: SeenShow[]) {
   return shows.reduce((total, { count }) => total + count, 0);
 }
 
-// On one line if it fits, only breaking between shows
-function ShowLine({ shows }: { shows: SeenShow[] }) {
-  return (
-    <Typography variant="body2" sx={{ opacity: 0.7, mt: 0.5, mb: 2 }}>
-      {shows.map(({ id, showName, count }, index) => (
-        <Box component="span" key={id}>
-          <Box component="span" sx={{ display: "inline-block" }}>
-            {showName}
-            {count > 1 && ` ${count}x`}
-            {index < shows.length - 1 && "\u00a0•"}
-          </Box>{" "}
-        </Box>
-      ))}
-    </Typography>
-  );
+function toLabels(shows: SeenShow[]) {
+  return shows.map(({ id, showName, count }) => ({
+    id,
+    label: count > 1 ? `${showName} ${count}x` : showName,
+  }));
 }
 
 export default function RushAndLottery({ rush, lottery }: RushAndLotteryProps) {
@@ -46,7 +37,7 @@ export default function RushAndLottery({ rush, lottery }: RushAndLotteryProps) {
             You <strong>rushed {rushCount}</strong>{" "}
             {rushCount === 1 ? "show" : "shows"}
           </Typography>
-          <ShowLine shows={rush} />
+          <ShowLine shows={toLabels(rush)} />
         </>
       )}
       {lotteryCount > 0 && (
@@ -57,7 +48,7 @@ export default function RushAndLottery({ rush, lottery }: RushAndLotteryProps) {
               {lotteryCount} lottery {lotteryCount === 1 ? "win" : "wins"}
             </strong>
           </Typography>
-          <ShowLine shows={lottery} />
+          <ShowLine shows={toLabels(lottery)} />
         </>
       )}
     </Box>

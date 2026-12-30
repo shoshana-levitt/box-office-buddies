@@ -1,6 +1,7 @@
 import { auth } from "@/auth";
 import MonthlyShowsChart from "@/components/MonthlyShowsChart";
 import RushAndLottery from "@/components/RushAndLottery";
+import TonyAwards from "@/components/TonyAwards";
 import {
   comparePerformances,
   formatCounts,
@@ -97,6 +98,13 @@ export default async function CurtainCallPage() {
     },
   });
 
+  const tonyNominations = await prisma.tonyNomination.findMany({
+    where: { year: YEAR },
+    select: { productionName: true, showId: true, won: true },
+  });
+  const countProductions = (nominations: typeof tonyNominations) =>
+    new Set(nominations.map(({ productionName }) => productionName)).size;
+
   const timesSeen = new Map<number, number>();
   for (const { showId } of performances) {
     timesSeen.set(showId, (timesSeen.get(showId) ?? 0) + 1);
@@ -125,6 +133,16 @@ export default async function CurtainCallPage() {
         ).length,
       }))
       .filter(({ count }) => count > 0);
+
+  const seenTonyShows = sections
+    .flatMap((section) => section.shows)
+    .filter(({ id }) => tonyNominations.some(({ showId }) => showId === id))
+    .map(({ id, showName }) => ({
+      id,
+      showName,
+      wins: tonyNominations.filter(({ showId, won }) => showId === id && won)
+        .length,
+    }));
 
   const dated = performances
     .map(({ id, show, date, datePrecision, time }) => ({
@@ -189,6 +207,13 @@ export default async function CurtainCallPage() {
           <RushAndLottery
             rush={seenShowsBy("rush")}
             lottery={seenShowsBy("lottery")}
+          />
+          <TonyAwards
+            nominatedTotal={countProductions(tonyNominations)}
+            winnerTotal={countProductions(
+              tonyNominations.filter(({ won }) => won)
+            )}
+            seen={seenTonyShows}
           />
         </>
       )}

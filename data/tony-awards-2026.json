@@ -1,0 +1,1035 @@
+{
+ "year": 2026,
+ "ceremony_date": "2026-06-07",
+ "source_urls": [
+  "https://en.wikipedia.org/wiki/79th_Tony_Awards",
+  "https://www.theatermania.com/news/2026-tony-award-winners-full-list-updating-live_1840918/",
+  "https://au.variety.com/2026/awards/news/tony-awards-winners-2026-full-list-37389/"
+ ],
+ "nominations": [
+  {
+   "category": "Best Play",
+   "show": "Liberation",
+   "show_slug": "liberation",
+   "nominee": null,
+   "role": null,
+   "won": true
+  },
+  {
+   "category": "Best Play",
+   "show": "The Balusters",
+   "show_slug": "the-balusters",
+   "nominee": null,
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Play",
+   "show": "Giant",
+   "show_slug": "giant",
+   "nominee": null,
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Play",
+   "show": "Little Bear Ridge Road",
+   "show_slug": "little-bear-ridge-road",
+   "nominee": null,
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Musical",
+   "show": "Schmigadoon!",
+   "show_slug": "schmigadoon",
+   "nominee": null,
+   "role": null,
+   "won": true
+  },
+  {
+   "category": "Best Musical",
+   "show": "The Lost Boys",
+   "show_slug": "the-lost-boys",
+   "nominee": null,
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Musical",
+   "show": "Titaníque",
+   "show_slug": "titanique",
+   "nominee": null,
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Musical",
+   "show": "Two Strangers (Carry a Cake Across New York)",
+   "show_slug": "two-strangers-carry-a-cake-across-new-york",
+   "nominee": null,
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Revival of a Play",
+   "show": "Death of a Salesman",
+   "show_slug": "death-of-a-salesman",
+   "nominee": null,
+   "role": null,
+   "won": true
+  },
+  {
+   "category": "Best Revival of a Play",
+   "show": "Becky Shaw",
+   "show_slug": "becky-shaw",
+   "nominee": null,
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Revival of a Play",
+   "show": "Every Brilliant Thing",
+   "show_slug": "every-brilliant-thing",
+   "nominee": null,
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Revival of a Play",
+   "show": "Fallen Angels",
+   "show_slug": "fallen-angels",
+   "nominee": null,
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Revival of a Play",
+   "show": "Oedipus",
+   "show_slug": "oedipus",
+   "nominee": null,
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Revival of a Musical",
+   "show": "Ragtime",
+   "show_slug": "ragtime",
+   "nominee": null,
+   "role": null,
+   "won": true
+  },
+  {
+   "category": "Best Revival of a Musical",
+   "show": "Cats: The Jellicle Ball",
+   "show_slug": "cats-the-jellicle-ball",
+   "nominee": null,
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Revival of a Musical",
+   "show": "Richard O'Brien's The Rocky Horror Show",
+   "show_slug": "the-rocky-horror-show",
+   "nominee": null,
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Leading Actor in a Play",
+   "show": "Giant",
+   "show_slug": "giant",
+   "nominee": "John Lithgow",
+   "role": "Roald Dahl",
+   "won": true
+  },
+  {
+   "category": "Best Performance by a Leading Actor in a Play",
+   "show": "Punch",
+   "show_slug": "punch",
+   "nominee": "Will Harrison",
+   "role": "Jacob Dunne",
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Leading Actor in a Play",
+   "show": "Death of a Salesman",
+   "show_slug": "death-of-a-salesman",
+   "nominee": "Nathan Lane",
+   "role": "Willy Loman",
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Leading Actor in a Play",
+   "show": "Every Brilliant Thing",
+   "show_slug": "every-brilliant-thing",
+   "nominee": "Daniel Radcliffe",
+   "role": "Narrator",
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Leading Actor in a Play",
+   "show": "Oedipus",
+   "show_slug": "oedipus",
+   "nominee": "Mark Strong",
+   "role": "Oedipus",
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Leading Actress in a Play",
+   "show": "Oedipus",
+   "show_slug": "oedipus",
+   "nominee": "Lesley Manville",
+   "role": "Jocasta",
+   "won": true
+  },
+  {
+   "category": "Best Performance by a Leading Actress in a Play",
+   "show": "Fallen Angels",
+   "show_slug": "fallen-angels",
+   "nominee": "Rose Byrne",
+   "role": "Jane Banbury",
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Leading Actress in a Play",
+   "show": "Bug",
+   "show_slug": "bug",
+   "nominee": "Carrie Coon",
+   "role": "Agnes White",
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Leading Actress in a Play",
+   "show": "Liberation",
+   "show_slug": "liberation",
+   "nominee": "Susannah Flood",
+   "role": "Lizzie",
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Leading Actress in a Play",
+   "show": "Fallen Angels",
+   "show_slug": "fallen-angels",
+   "nominee": "Kelli O'Hara",
+   "role": "Julia Sterroll",
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Leading Actor in a Musical",
+   "show": "Ragtime",
+   "show_slug": "ragtime",
+   "nominee": "Joshua Henry",
+   "role": "Coalhouse Walker Jr.",
+   "won": true
+  },
+  {
+   "category": "Best Performance by a Leading Actor in a Musical",
+   "show": "Chess",
+   "show_slug": "chess",
+   "nominee": "Nicholas Christopher",
+   "role": "Anatoly Sergievsky",
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Leading Actor in a Musical",
+   "show": "Richard O'Brien's The Rocky Horror Show",
+   "show_slug": "the-rocky-horror-show",
+   "nominee": "Luke Evans",
+   "role": "Frank-N-Furter",
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Leading Actor in a Musical",
+   "show": "Two Strangers (Carry a Cake Across New York)",
+   "show_slug": "two-strangers-carry-a-cake-across-new-york",
+   "nominee": "Sam Tutty",
+   "role": "Dougal Todd",
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Leading Actor in a Musical",
+   "show": "Ragtime",
+   "show_slug": "ragtime",
+   "nominee": "Brandon Uranowitz",
+   "role": "Tateh",
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Leading Actress in a Musical",
+   "show": "Ragtime",
+   "show_slug": "ragtime",
+   "nominee": "Caissie Levy",
+   "role": "Mother",
+   "won": true
+  },
+  {
+   "category": "Best Performance by a Leading Actress in a Musical",
+   "show": "Schmigadoon!",
+   "show_slug": "schmigadoon",
+   "nominee": "Sara Chase",
+   "role": "Melissa Gimble",
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Leading Actress in a Musical",
+   "show": "Richard O'Brien's The Rocky Horror Show",
+   "show_slug": "the-rocky-horror-show",
+   "nominee": "Stephanie Hsu",
+   "role": "Janet Weiss",
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Leading Actress in a Musical",
+   "show": "Titaníque",
+   "show_slug": "titanique",
+   "nominee": "Marla Mindelle",
+   "role": "Celine Dion",
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Leading Actress in a Musical",
+   "show": "Two Strangers (Carry a Cake Across New York)",
+   "show_slug": "two-strangers-carry-a-cake-across-new-york",
+   "nominee": "Christiani Pitts",
+   "role": "Robin Rainey",
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Featured Actor in a Play",
+   "show": "Becky Shaw",
+   "show_slug": "becky-shaw",
+   "nominee": "Alden Ehrenreich",
+   "role": "Max Garrett",
+   "won": true
+  },
+  {
+   "category": "Best Performance by a Featured Actor in a Play",
+   "show": "Death of a Salesman",
+   "show_slug": "death-of-a-salesman",
+   "nominee": "Christopher Abbott",
+   "role": "Biff Loman",
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Featured Actor in a Play",
+   "show": "Marjorie Prime",
+   "show_slug": "marjorie-prime",
+   "nominee": "Danny Burstein",
+   "role": "Jon",
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Featured Actor in a Play",
+   "show": "Waiting for Godot",
+   "show_slug": "waiting-for-godot",
+   "nominee": "Brandon J. Dirden",
+   "role": "Pozzo",
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Featured Actor in a Play",
+   "show": "Joe Turner's Come and Gone",
+   "show_slug": "joe-turners-come-and-gone",
+   "nominee": "Ruben Santiago-Hudson",
+   "role": "Bynum Walker",
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Featured Actor in a Play",
+   "show": "The Balusters",
+   "show_slug": "the-balusters",
+   "nominee": "Richard Thomas",
+   "role": "Elliott Emerson",
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Featured Actress in a Play",
+   "show": "Death of a Salesman",
+   "show_slug": "death-of-a-salesman",
+   "nominee": "Laurie Metcalf",
+   "role": "Linda Loman",
+   "won": true
+  },
+  {
+   "category": "Best Performance by a Featured Actress in a Play",
+   "show": "Liberation",
+   "show_slug": "liberation",
+   "nominee": "Betsy Aidem",
+   "role": "Margie",
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Featured Actress in a Play",
+   "show": "The Balusters",
+   "show_slug": "the-balusters",
+   "nominee": "Marylouise Burke",
+   "role": "Penny Buell",
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Featured Actress in a Play",
+   "show": "Giant",
+   "show_slug": "giant",
+   "nominee": "Aya Cash",
+   "role": "Jessie Stone",
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Featured Actress in a Play",
+   "show": "Marjorie Prime",
+   "show_slug": "marjorie-prime",
+   "nominee": "June Squibb",
+   "role": "Marjorie",
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Featured Actor in a Musical",
+   "show": "The Lost Boys",
+   "show_slug": "the-lost-boys",
+   "nominee": "Ali Louis Bourzgui",
+   "role": "David",
+   "won": true
+  },
+  {
+   "category": "Best Performance by a Featured Actor in a Musical",
+   "show": "Cats: The Jellicle Ball",
+   "show_slug": "cats-the-jellicle-ball",
+   "nominee": "André De Shields",
+   "role": "Old Deuteronomy",
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Featured Actor in a Musical",
+   "show": "Chess",
+   "show_slug": "chess",
+   "nominee": "Bryce Pinkham",
+   "role": "The Arbiter",
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Featured Actor in a Musical",
+   "show": "Ragtime",
+   "show_slug": "ragtime",
+   "nominee": "Ben Levi Ross",
+   "role": "Mother's Younger Brother",
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Featured Actor in a Musical",
+   "show": "Titaníque",
+   "show_slug": "titanique",
+   "nominee": "Layton Williams",
+   "role": "Iceberg/The Seaman",
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Featured Actress in a Musical",
+   "show": "The Lost Boys",
+   "show_slug": "the-lost-boys",
+   "nominee": "Shoshana Bean",
+   "role": "Lucy Emerson",
+   "won": true
+  },
+  {
+   "category": "Best Performance by a Featured Actress in a Musical",
+   "show": "Chess",
+   "show_slug": "chess",
+   "nominee": "Hannah Cruz",
+   "role": "Svetlana",
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Featured Actress in a Musical",
+   "show": "Richard O'Brien's The Rocky Horror Show",
+   "show_slug": "the-rocky-horror-show",
+   "nominee": "Rachel Dratch",
+   "role": "The Narrator",
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Featured Actress in a Musical",
+   "show": "Schmigadoon!",
+   "show_slug": "schmigadoon",
+   "nominee": "Ana Gasteyer",
+   "role": "Mildred Layton",
+   "won": false
+  },
+  {
+   "category": "Best Performance by a Featured Actress in a Musical",
+   "show": "Ragtime",
+   "show_slug": "ragtime",
+   "nominee": "Nichelle Lewis",
+   "role": "Sarah",
+   "won": false
+  },
+  {
+   "category": "Best Direction of a Play",
+   "show": "Death of a Salesman",
+   "show_slug": "death-of-a-salesman",
+   "nominee": "Joe Mantello",
+   "role": null,
+   "won": true
+  },
+  {
+   "category": "Best Direction of a Play",
+   "show": "Giant",
+   "show_slug": "giant",
+   "nominee": "Nicholas Hytner",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Direction of a Play",
+   "show": "Oedipus",
+   "show_slug": "oedipus",
+   "nominee": "Robert Icke",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Direction of a Play",
+   "show": "The Balusters",
+   "show_slug": "the-balusters",
+   "nominee": "Kenny Leon",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Direction of a Play",
+   "show": "Liberation",
+   "show_slug": "liberation",
+   "nominee": "Whitney White",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Direction of a Musical",
+   "show": "Cats: The Jellicle Ball",
+   "show_slug": "cats-the-jellicle-ball",
+   "nominee": "Zhailon Levingston and Bill Rauch",
+   "role": null,
+   "won": true
+  },
+  {
+   "category": "Best Direction of a Musical",
+   "show": "The Lost Boys",
+   "show_slug": "the-lost-boys",
+   "nominee": "Michael Arden",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Direction of a Musical",
+   "show": "Ragtime",
+   "show_slug": "ragtime",
+   "nominee": "Lear deBessonet",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Direction of a Musical",
+   "show": "Schmigadoon!",
+   "show_slug": "schmigadoon",
+   "nominee": "Christopher Gattelli",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Direction of a Musical",
+   "show": "Two Strangers (Carry a Cake Across New York)",
+   "show_slug": "two-strangers-carry-a-cake-across-new-york",
+   "nominee": "Tim Jackson",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Book of a Musical",
+   "show": "Schmigadoon!",
+   "show_slug": "schmigadoon",
+   "nominee": "Cinco Paul",
+   "role": null,
+   "won": true
+  },
+  {
+   "category": "Best Book of a Musical",
+   "show": "Two Strangers (Carry a Cake Across New York)",
+   "show_slug": "two-strangers-carry-a-cake-across-new-york",
+   "nominee": "Jim Barne and Kit Buchan",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Book of a Musical",
+   "show": "Titaníque",
+   "show_slug": "titanique",
+   "nominee": "Tye Blue, Marla Mindelle, and Constantine Rousouli",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Book of a Musical",
+   "show": "The Lost Boys",
+   "show_slug": "the-lost-boys",
+   "nominee": "Chris Hoch and David Hornsby",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Original Score (Music and/or Lyrics) Written for the Theatre",
+   "show": "Schmigadoon!",
+   "show_slug": "schmigadoon",
+   "nominee": "Cinco Paul (music and lyrics)",
+   "role": null,
+   "won": true
+  },
+  {
+   "category": "Best Original Score (Music and/or Lyrics) Written for the Theatre",
+   "show": "Joe Turner's Come and Gone",
+   "show_slug": "joe-turners-come-and-gone",
+   "nominee": "Steve Bargonetti (music)",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Original Score (Music and/or Lyrics) Written for the Theatre",
+   "show": "Two Strangers (Carry a Cake Across New York)",
+   "show_slug": "two-strangers-carry-a-cake-across-new-york",
+   "nominee": "Jim Barne (music) and Kit Buchan (lyrics)",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Original Score (Music and/or Lyrics) Written for the Theatre",
+   "show": "The Lost Boys",
+   "show_slug": "the-lost-boys",
+   "nominee": "The Rescues (music and lyrics)",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Original Score (Music and/or Lyrics) Written for the Theatre",
+   "show": "Death of a Salesman",
+   "show_slug": "death-of-a-salesman",
+   "nominee": "Caroline Shaw (music)",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Scenic Design of a Play",
+   "show": "Death of a Salesman",
+   "show_slug": "death-of-a-salesman",
+   "nominee": "Chloe Lamford",
+   "role": null,
+   "won": true
+  },
+  {
+   "category": "Best Scenic Design of a Play",
+   "show": "Oedipus",
+   "show_slug": "oedipus",
+   "nominee": "Hildegard Bechtler",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Scenic Design of a Play",
+   "show": "Bug",
+   "show_slug": "bug",
+   "nominee": "Takeshi Kata",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Scenic Design of a Play",
+   "show": "Dog Day Afternoon",
+   "show_slug": "dog-day-afternoon",
+   "nominee": "David Korins",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Scenic Design of a Play",
+   "show": "Fallen Angels",
+   "show_slug": "fallen-angels",
+   "nominee": "David Rockwell",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Scenic Design of a Musical",
+   "show": "The Lost Boys",
+   "show_slug": "the-lost-boys",
+   "nominee": "Dane Laffrey",
+   "role": null,
+   "won": true
+  },
+  {
+   "category": "Best Scenic Design of a Musical",
+   "show": "Richard O'Brien's The Rocky Horror Show",
+   "show_slug": "the-rocky-horror-show",
+   "nominee": "dots",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Scenic Design of a Musical",
+   "show": "Two Strangers (Carry a Cake Across New York)",
+   "show_slug": "two-strangers-carry-a-cake-across-new-york",
+   "nominee": "Soutra Gilmour",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Scenic Design of a Musical",
+   "show": "Cats: The Jellicle Ball",
+   "show_slug": "cats-the-jellicle-ball",
+   "nominee": "Rachel Hauck",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Scenic Design of a Musical",
+   "show": "Schmigadoon!",
+   "show_slug": "schmigadoon",
+   "nominee": "Scott Pask",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Costume Design of a Play",
+   "show": "Fallen Angels",
+   "show_slug": "fallen-angels",
+   "nominee": "Jeff Mahshie",
+   "role": null,
+   "won": true
+  },
+  {
+   "category": "Best Costume Design of a Play",
+   "show": "Dog Day Afternoon",
+   "show_slug": "dog-day-afternoon",
+   "nominee": "Brenda Abbandandolo",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Costume Design of a Play",
+   "show": "Liberation",
+   "show_slug": "liberation",
+   "nominee": "Qween Jean",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Costume Design of a Play",
+   "show": "The Balusters",
+   "show_slug": "the-balusters",
+   "nominee": "Emilio Sosa",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Costume Design of a Play",
+   "show": "Joe Turner's Come and Gone",
+   "show_slug": "joe-turners-come-and-gone",
+   "nominee": "Paul Tazewell",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Costume Design of a Musical",
+   "show": "Cats: The Jellicle Ball",
+   "show_slug": "cats-the-jellicle-ball",
+   "nominee": "Qween Jean",
+   "role": null,
+   "won": true
+  },
+  {
+   "category": "Best Costume Design of a Musical",
+   "show": "Ragtime",
+   "show_slug": "ragtime",
+   "nominee": "Linda Cho",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Costume Design of a Musical",
+   "show": "Schmigadoon!",
+   "show_slug": "schmigadoon",
+   "nominee": "Linda Cho",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Costume Design of a Musical",
+   "show": "The Lost Boys",
+   "show_slug": "the-lost-boys",
+   "nominee": "Ryan Park",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Costume Design of a Musical",
+   "show": "Richard O'Brien's The Rocky Horror Show",
+   "show_slug": "the-rocky-horror-show",
+   "nominee": "David Reynoso",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Lighting Design of a Play",
+   "show": "Death of a Salesman",
+   "show_slug": "death-of-a-salesman",
+   "nominee": "Jack Knowles",
+   "role": null,
+   "won": true
+  },
+  {
+   "category": "Best Lighting Design of a Play",
+   "show": "Dog Day Afternoon",
+   "show_slug": "dog-day-afternoon",
+   "nominee": "Isabella Byrd",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Lighting Design of a Play",
+   "show": "Oedipus",
+   "show_slug": "oedipus",
+   "nominee": "Natasha Chivers",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Lighting Design of a Play",
+   "show": "Joe Turner's Come and Gone",
+   "show_slug": "joe-turners-come-and-gone",
+   "nominee": "Stacey Derosier",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Lighting Design of a Play",
+   "show": "Bug",
+   "show_slug": "bug",
+   "nominee": "Heather Gilbert",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Lighting Design of a Play",
+   "show": "The Fear of 13",
+   "show_slug": "the-fear-of-13",
+   "nominee": "Heather Gilbert",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Lighting Design of a Musical",
+   "show": "The Lost Boys",
+   "show_slug": "the-lost-boys",
+   "nominee": "Michael Arden and Jen Schriever",
+   "role": null,
+   "won": true
+  },
+  {
+   "category": "Best Lighting Design of a Musical",
+   "show": "Chess",
+   "show_slug": "chess",
+   "nominee": "Kevin Adams",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Lighting Design of a Musical",
+   "show": "Richard O'Brien's The Rocky Horror Show",
+   "show_slug": "the-rocky-horror-show",
+   "nominee": "Jane Cox",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Lighting Design of a Musical",
+   "show": "Schmigadoon!",
+   "show_slug": "schmigadoon",
+   "nominee": "Donald Holder",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Lighting Design of a Musical",
+   "show": "Ragtime",
+   "show_slug": "ragtime",
+   "nominee": "Donald Holder and Adam Honoré (lighting design) and 59 Studio (projection design)",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Lighting Design of a Musical",
+   "show": "Cats: The Jellicle Ball",
+   "show_slug": "cats-the-jellicle-ball",
+   "nominee": "Adam Honoré",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Sound Design of a Play",
+   "show": "Death of a Salesman",
+   "show_slug": "death-of-a-salesman",
+   "nominee": "Mikaal Sulaiman",
+   "role": null,
+   "won": true
+  },
+  {
+   "category": "Best Sound Design of a Play",
+   "show": "Joe Turner's Come and Gone",
+   "show_slug": "joe-turners-come-and-gone",
+   "nominee": "Justin Ellington",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Sound Design of a Play",
+   "show": "Oedipus",
+   "show_slug": "oedipus",
+   "nominee": "Tom Gibbons",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Sound Design of a Play",
+   "show": "The Fear of 13",
+   "show_slug": "the-fear-of-13",
+   "nominee": "Lee Kinney",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Sound Design of a Play",
+   "show": "Bug",
+   "show_slug": "bug",
+   "nominee": "Josh Schmidt",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Sound Design of a Musical",
+   "show": "Ragtime",
+   "show_slug": "ragtime",
+   "nominee": "Kai Harada",
+   "role": null,
+   "won": true
+  },
+  {
+   "category": "Best Sound Design of a Musical",
+   "show": "Cats: The Jellicle Ball",
+   "show_slug": "cats-the-jellicle-ball",
+   "nominee": "Kai Harada",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Sound Design of a Musical",
+   "show": "The Lost Boys",
+   "show_slug": "the-lost-boys",
+   "nominee": "Adam Fisher",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Sound Design of a Musical",
+   "show": "Richard O'Brien's The Rocky Horror Show",
+   "show_slug": "the-rocky-horror-show",
+   "nominee": "Brian Ronan",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Sound Design of a Musical",
+   "show": "Schmigadoon!",
+   "show_slug": "schmigadoon",
+   "nominee": "Walter Trarbach",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Choreography",
+   "show": "Cats: The Jellicle Ball",
+   "show_slug": "cats-the-jellicle-ball",
+   "nominee": "Arturo Lyons and Omari Wiles",
+   "role": null,
+   "won": true
+  },
+  {
+   "category": "Best Choreography",
+   "show": "Schmigadoon!",
+   "show_slug": "schmigadoon",
+   "nominee": "Christopher Gattelli",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Choreography",
+   "show": "The Lost Boys",
+   "show_slug": "the-lost-boys",
+   "nominee": "Christopher Cree Grant and Lauren Yalango-Grant",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Choreography",
+   "show": "Ragtime",
+   "show_slug": "ragtime",
+   "nominee": "Ellenore Scott",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Choreography",
+   "show": "Richard O'Brien's The Rocky Horror Show",
+   "show_slug": "the-rocky-horror-show",
+   "nominee": "Ani Taj",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Orchestrations",
+   "show": "Schmigadoon!",
+   "show_slug": "schmigadoon",
+   "nominee": "Doug Besterman and Mike Morris",
+   "role": null,
+   "won": true
+  },
+  {
+   "category": "Best Orchestrations",
+   "show": "The Lost Boys",
+   "show_slug": "the-lost-boys",
+   "nominee": "Kyler England, Adrianne Gonzalez, Ethan Popp, and Gabriel Mann",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Orchestrations",
+   "show": "Cats: The Jellicle Ball",
+   "show_slug": "cats-the-jellicle-ball",
+   "nominee": "Trevor Holder, Doug Schadt, Andrew Lloyd Webber, and David Wilson ",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Orchestrations",
+   "show": "Two Strangers (Carry a Cake Across New York)",
+   "show_slug": "two-strangers-carry-a-cake-across-new-york",
+   "nominee": "Lux Pyramid",
+   "role": null,
+   "won": false
+  },
+  {
+   "category": "Best Orchestrations",
+   "show": "Chess",
+   "show_slug": "chess",
+   "nominee": "Brian Usifer",
+   "role": null,
+   "won": false
+  }
+ ]
+}

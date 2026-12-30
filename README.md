@@ -18,6 +18,15 @@ Both are safe to rerun. Fields you have edited by hand in the database are kept.
 
 Runtimes are in minutes: `showMinutes` (without intermission) plus `intermissionMinutes` equals `totalMinutes`. When no intermission length was published it is counted as 15 minutes and `intermissionIsEstimated` is true. Runtimes that were never published are empty.
 
+The 2026 Tony Awards nominations and winners come from `data/tony-awards-2026.json`. Import the shows first, then preview and apply:
+
+```bash
+npx ts-node prisma/import-tonys.ts
+npx ts-node prisma/import-tonys.ts --apply
+```
+
+It is safe to rerun: it only adds missing nominations and links ones without a show.
+
 Run the development server:
 
 ```bash

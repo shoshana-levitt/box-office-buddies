@@ -109,8 +109,28 @@ model Show {
   // Relationships
   userPreferences UserShowPreference[]
   performances    Performance[]
+  tonyNominations TonyNomination[]
 
   @@map("shows")
+}
+
+// One nomination in a competitive category, imported by prisma/import-tonys.ts
+model TonyNomination {
+  id             Int     @id @default(autoincrement())
+  year           Int // year of the ceremony
+  category       String
+  productionName String  @map("production_name")
+  nominee        String? // null when the production itself is nominated
+  role           String? // acting categories only
+  won            Boolean @default(false)
+  showId         Int?    @map("show_id") // null when the production isn't in shows
+
+  // Relationships
+  show Show? @relation(fields: [showId], references: [id], onDelete: SetNull)
+
+  @@index([year])
+  @@index([showId])
+  @@map("tony_nominations")
 }
 
 model UserShowPreference {
