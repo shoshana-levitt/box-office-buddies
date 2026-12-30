@@ -100,7 +100,7 @@ export default async function CurtainCallPage() {
 
   const tonyNominations = await prisma.tonyNomination.findMany({
     where: { year: YEAR },
-    select: { showId: true, won: true },
+    select: { showId: true, category: true, won: true },
   });
 
   const timesSeen = new Map<number, number>();
@@ -134,13 +134,20 @@ export default async function CurtainCallPage() {
 
   const seenTonyShows = sections
     .flatMap((section) => section.shows)
-    .filter(({ id }) => tonyNominations.some(({ showId }) => showId === id))
-    .map(({ id, showName }) => ({
-      id,
-      showName,
-      wins: tonyNominations.filter(({ showId, won }) => showId === id && won)
-        .length,
-    }));
+    .map(({ id, showName }) => {
+      const nominations = tonyNominations.filter(({ showId }) => showId === id);
+      const wins = nominations.filter(({ won }) => won);
+      return {
+        id,
+        showName,
+        nominations: nominations.length,
+        wins: wins.length,
+        topAwards: wins
+          .map(({ category }) => category)
+          .filter((category) => /^Best (Musical|Play)$/.test(category)),
+      };
+    })
+    .filter(({ nominations }) => nominations > 0);
 
   const dated = performances
     .map(({ id, show, date, datePrecision, time }) => ({

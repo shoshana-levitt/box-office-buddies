@@ -31,25 +31,27 @@ export default function RushAndLottery({ rush, lottery }: RushAndLotteryProps) {
 
   return (
     <Box component="section" sx={{ mb: 4 }}>
-      {rushCount > 0 && (
-        <>
-          <Typography variant="h5" component="p">
-            You <strong>rushed {rushCount}</strong>{" "}
+      <Typography variant="h5" component="p">
+        You{" "}
+        {rushCount > 0 && (
+          <>
+            <strong>rushed {rushCount}</strong>{" "}
             {rushCount === 1 ? "show" : "shows"}
-          </Typography>
-          <ShowLine shows={toLabels(rush)} />
-        </>
-      )}
-      {lotteryCount > 0 && (
-        <>
-          <Typography variant="h5" component="p">
-            {rushCount > 0 ? "and" : "You"} lucked out with{" "}
+          </>
+        )}
+        {rushCount > 0 && lotteryCount > 0 && " and "}
+        {lotteryCount > 0 && (
+          <>
+            lucked out with{" "}
             <strong>
               {lotteryCount} lottery {lotteryCount === 1 ? "win" : "wins"}
             </strong>
-          </Typography>
-          <ShowLine shows={toLabels(lottery)} />
-        </>
+          </>
+        )}
+      </Typography>
+      {rushCount > 0 && <ShowLine heading="Rush" shows={toLabels(rush)} />}
+      {lotteryCount > 0 && (
+        <ShowLine heading="Lotto" shows={toLabels(lottery)} />
       )}
     </Box>
   );
