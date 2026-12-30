@@ -12,6 +12,7 @@ import EditIcon from "@mui/icons-material/Edit";
 import LogPerformanceDialog, { LoggedPerformance } from "./LogPerformanceDialog";
 import RemovePerformanceDialog from "./RemovePerformanceDialog";
 import ShowCardLayout from "./ShowCardLayout";
+import { formatCounts } from "@/lib/performances";
 import type { ListedShow } from "@/lib/shows";
 
 export interface AttendedPerformance
@@ -55,20 +56,6 @@ function groupByYear(performances: AttendedPerformance[]) {
     }
   }
   return groups;
-}
-
-function pluralize(count: number, noun: string) {
-  return `${count} ${noun}${count === 1 ? "" : "s"}`;
-}
-
-// A production seen more than once is counted once, e.g.
-// "2 productions · 3 performances"
-function formatCounts(performances: AttendedPerformance[]) {
-  const productionCount = new Set(performances.map(({ showId }) => showId)).size;
-  return [
-    pluralize(productionCount, "production"),
-    pluralize(performances.length, "performance"),
-  ].join(" · ");
 }
 
 export default function AttendedPerformances({

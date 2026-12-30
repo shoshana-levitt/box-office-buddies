@@ -76,6 +76,20 @@ export function comparePerformances(
   return (isFullDate ? byTime || byName : byName || byTime) || a.id - b.id;
 }
 
+function pluralize(count: number, noun: string) {
+  return `${count} ${noun}${count === 1 ? "" : "s"}`;
+}
+
+// A production seen more than once is counted once, e.g.
+// "2 productions · 3 performances"
+export function formatCounts(performances: { showId: number }[]) {
+  const productionCount = new Set(performances.map(({ showId }) => showId)).size;
+  return [
+    pluralize(productionCount, "production"),
+    pluralize(performances.length, "performance"),
+  ].join(" · ");
+}
+
 // Validates the user-editable fields of a performance
 export function parsePerformanceDetails(
   body: Record<string, any> // eslint-disable-line @typescript-eslint/no-explicit-any

@@ -20,6 +20,7 @@ import { handleGoogleSignIn, handleLogout } from "@/app/actions";
 const pages = [
   { label: "All Shows", href: "/" },
   { label: "My Shows", href: "/my-shows" },
+  { label: "2026 Curtain Call", href: "/curtain-call" },
 ];
 
 interface User {
@@ -154,7 +155,12 @@ function Navbar({ user }: NavbarProps) {
                 key={page.href}
                 component={Link}
                 href={page.href}
-                sx={{ my: 2, color: "white", display: "block" }}
+                sx={{
+                  my: 2,
+                  color: "white",
+                  display: "block",
+                  whiteSpace: "nowrap",
+                }}
               >
                 {page.label}
               </Button>
@@ -166,7 +172,7 @@ function Navbar({ user }: NavbarProps) {
             {user ? (
               <>
                 <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-                  <Typography sx={{ display: { xs: "none", md: "block" } }}>
+                  <Typography sx={{ display: { xs: "none", lg: "block" } }}>
                     {user.name}
                   </Typography>
                   <Tooltip title="Open settings">
