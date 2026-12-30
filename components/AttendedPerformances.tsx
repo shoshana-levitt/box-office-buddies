@@ -3,21 +3,21 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import Box from "@mui/material/Box";
-import CardActions from "@mui/material/CardActions";
-import CardContent from "@mui/material/CardContent";
+import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
-import Stack from "@mui/material/Stack";
 import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
 import DeleteIcon from "@mui/icons-material/Delete";
 import EditIcon from "@mui/icons-material/Edit";
-import GlassCard from "./GlassCard";
 import LogPerformanceDialog, { LoggedPerformance } from "./LogPerformanceDialog";
 import RemovePerformanceDialog from "./RemovePerformanceDialog";
+import ShowCardLayout from "./ShowCardLayout";
+import type { ListedShow } from "@/lib/shows";
 
-export interface AttendedPerformance extends LoggedPerformance {
+export interface AttendedPerformance
+  extends LoggedPerformance,
+    Omit<ListedShow, "id"> {
   showId: number;
-  showName: string;
 }
 
 interface AttendedPerformancesProps {
@@ -57,6 +57,20 @@ function groupByYear(performances: AttendedPerformance[]) {
   return groups;
 }
 
+function pluralize(count: number, noun: string) {
+  return `${count} ${noun}${count === 1 ? "" : "s"}`;
+}
+
+// A production seen more than once is counted once, e.g.
+// "2 productions · 3 performances"
+function formatCounts(performances: AttendedPerformance[]) {
+  const productionCount = new Set(performances.map(({ showId }) => showId)).size;
+  return [
+    pluralize(productionCount, "production"),
+    pluralize(performances.length, "performance"),
+  ].join(" · ");
+}
+
 export default function AttendedPerformances({
   performances,
 }: AttendedPerformancesProps) {
@@ -77,56 +91,52 @@ export default function AttendedPerformances({
       )}
       {groupByYear(performances).map((group) => (
         <Box component="section" key={group.heading} sx={{ mb: 4 }}>
-          <Typography variant="h5" component="h2" gutterBottom>
+          <Typography variant="h5" component="h2">
             {group.heading}
           </Typography>
-          <Stack spacing={2}>
+          <Typography sx={{ opacity: 0.7, mb: 2.5 }}>
+            {formatCounts(group.performances)}
+          </Typography>
+          <Grid container spacing={2.5}>
             {group.performances.map((performance) => {
               const when = formatWhen(performance);
               const label = when
                 ? `${performance.showName}, ${when}`
                 : performance.showName;
               return (
-                <GlassCard
-                  key={performance.id}
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                  }}
-                >
-                  <CardContent>
-                    <Typography variant="h6" component="h3">
-                      {performance.showName}
-                    </Typography>
-                    {when && (
-                      <Typography variant="body2" color="text.secondary">
-                        {when}
-                      </Typography>
-                    )}
-                  </CardContent>
-                  <CardActions>
-                    <Tooltip title="Edit">
-                      <IconButton
-                        aria-label={`Edit ${label}`}
-                        onClick={() => setEditing(performance)}
-                      >
-                        <EditIcon />
-                      </IconButton>
-                    </Tooltip>
-                    <Tooltip title="Remove">
-                      <IconButton
-                        aria-label={`Remove ${label}`}
-                        onClick={() => setRemoving(performance)}
-                      >
-                        <DeleteIcon />
-                      </IconButton>
-                    </Tooltip>
-                  </CardActions>
-                </GlassCard>
+                <Grid item key={performance.id} xs={12} sm={6} md={4}>
+                  <ShowCardLayout
+                    show={performance}
+                    heading="h3"
+                    actions={
+                      <>
+                        <Tooltip title="Edit">
+                          <IconButton
+                            size="small"
+                            aria-label={`Edit ${label}`}
+                            onClick={() => setEditing(performance)}
+                          >
+                            <EditIcon fontSize="small" />
+                          </IconButton>
+                        </Tooltip>
+                        <Tooltip title="Remove">
+                          <IconButton
+                            size="small"
+                            aria-label={`Remove ${label}`}
+                            onClick={() => setRemoving(performance)}
+                          >
+                            <DeleteIcon fontSize="small" />
+                          </IconButton>
+                        </Tooltip>
+                      </>
+                    }
+                  >
+                    {when && <Typography>{when}</Typography>}
+                  </ShowCardLayout>
+                </Grid>
               );
             })}
-          </Stack>
+          </Grid>
         </Box>
       ))}
       {editing && (

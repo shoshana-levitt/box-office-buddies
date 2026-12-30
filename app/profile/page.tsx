@@ -1,15 +1,14 @@
 import { auth } from "@/auth";
-import AttendedPerformances from "@/components/AttendedPerformances";
-import { comparePerformances, toPartialDate } from "@/lib/performances";
-import { prisma } from "@/lib/prisma";
+import Avatar from "@mui/material/Avatar";
 import Container from "@mui/material/Container";
+import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 
 export default async function ProfilePage() {
   const session = await auth();
-  const userId = session?.user?.id;
+  const user = session?.user;
 
-  if (!userId) {
+  if (!user) {
     return (
       <Container sx={{ py: 4 }}>
         <Typography>Please sign in to view your profile.</Typography>
@@ -17,29 +16,18 @@ export default async function ProfilePage() {
     );
   }
 
-  const performances = await prisma.performance.findMany({
-    where: { userId },
-    include: { show: { select: { showName: true } } },
-  });
-
-  const attended = performances
-    .map((performance) => ({
-      id: performance.id,
-      showId: performance.showId,
-      showName: performance.show.showName,
-      date: toPartialDate(performance.date, performance.datePrecision),
-      time: performance.time,
-      status: performance.status,
-      purchaseMethod: performance.purchaseMethod,
-    }))
-    .sort(comparePerformances);
-
   return (
     <Container sx={{ py: 4 }}>
-      <Typography variant="h4" component="h1" gutterBottom>
-        Attended
-      </Typography>
-      <AttendedPerformances performances={attended} />
+      <Stack spacing={2} sx={{ alignItems: "center" }}>
+        <Avatar
+          alt={user.name ?? "User"}
+          src={user.image ?? undefined}
+          sx={{ width: 96, height: 96 }}
+        />
+        <Typography variant="h4" component="h1" sx={{ textAlign: "center" }}>
+          {user.name}
+        </Typography>
+      </Stack>
     </Container>
   );
 }

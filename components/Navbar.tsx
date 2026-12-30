@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import Toolbar from "@mui/material/Toolbar";
@@ -13,10 +14,13 @@ import Avatar from "@mui/material/Avatar";
 import Button from "@mui/material/Button";
 import Tooltip from "@mui/material/Tooltip";
 import MenuItem from "@mui/material/MenuItem";
-import AdbIcon from "@mui/icons-material/Adb";
+import TheaterComedyIcon from "@mui/icons-material/TheaterComedy";
 import { handleGoogleSignIn, handleLogout } from "@/app/actions";
 
-const pages = ["Shows"];
+const pages = [
+  { label: "All Shows", href: "/" },
+  { label: "My Shows", href: "/my-shows" },
+];
 
 interface User {
   name?: string | null;
@@ -59,16 +63,15 @@ function Navbar({ user }: NavbarProps) {
     <AppBar position="static">
       <Container maxWidth="xl">
         <Toolbar disableGutters>
-          <AdbIcon sx={{ display: { xs: "none", md: "flex" }, mr: 1 }} />
+          <TheaterComedyIcon sx={{ display: { xs: "none", md: "flex" }, mr: 1 }} />
           <Typography
             variant="h6"
             noWrap
             component="a"
             href="/"
             sx={{
-              mr: 2,
+              mr: 5,
               display: { xs: "none", md: "flex" },
-              fontFamily: "monospace",
               fontWeight: 700,
               letterSpacing: ".3rem",
               color: "inherit",
@@ -79,9 +82,10 @@ function Navbar({ user }: NavbarProps) {
           </Typography>
 
           {/* Mobile menu */}
-          <Box sx={{ flexGrow: 1, display: { xs: "flex", md: "none" } }}>
+          <Box sx={{ display: { xs: "flex", md: "none" } }}>
             <IconButton
               size="large"
+              edge="start"
               aria-label="account of current user"
               aria-controls="menu-appbar"
               aria-haspopup="true"
@@ -107,43 +111,52 @@ function Navbar({ user }: NavbarProps) {
               sx={{ display: { xs: "block", md: "none" } }}
             >
               {pages.map((page) => (
-                <MenuItem key={page} onClick={handleCloseNavMenu}>
-                  <Typography sx={{ textAlign: "center" }}>{page}</Typography>
+                <MenuItem
+                  key={page.href}
+                  component={Link}
+                  href={page.href}
+                  onClick={handleCloseNavMenu}
+                >
+                  <Typography sx={{ textAlign: "center" }}>
+                    {page.label}
+                  </Typography>
                 </MenuItem>
               ))}
             </Menu>
           </Box>
 
           {/* Mobile logo */}
-          <AdbIcon sx={{ display: { xs: "flex", md: "none" }, mr: 1 }} />
+          <TheaterComedyIcon sx={{ display: { xs: "flex", md: "none" }, mr: 1 }} />
           <Typography
-            variant="h5"
+            variant="h6"
             noWrap
             component="a"
             href="/"
             sx={{
-              mr: 2,
+              mr: 1,
               display: { xs: "flex", md: "none" },
               flexGrow: 1,
-              fontFamily: "monospace",
+              fontSize: "clamp(0.8rem, 4vw, 1.1rem)", // fits narrow phones
               fontWeight: 700,
-              letterSpacing: ".3rem",
               color: "inherit",
               textDecoration: "none",
             }}
           >
-            LOGO
+            Box Office Buddies
           </Typography>
 
           {/* Desktop menu */}
-          <Box sx={{ flexGrow: 1, display: { xs: "none", md: "flex" } }}>
+          <Box
+            sx={{ flexGrow: 1, display: { xs: "none", md: "flex" }, gap: 3 }}
+          >
             {pages.map((page) => (
               <Button
-                key={page}
-                onClick={handleCloseNavMenu}
+                key={page.href}
+                component={Link}
+                href={page.href}
                 sx={{ my: 2, color: "white", display: "block" }}
               >
-                {page}
+                {page.label}
               </Button>
             ))}
           </Box>
@@ -153,7 +166,9 @@ function Navbar({ user }: NavbarProps) {
             {user ? (
               <>
                 <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-                  <Typography>{user.name}</Typography>
+                  <Typography sx={{ display: { xs: "none", md: "block" } }}>
+                    {user.name}
+                  </Typography>
                   <Tooltip title="Open settings">
                     <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
                       <Avatar
@@ -203,6 +218,7 @@ function Navbar({ user }: NavbarProps) {
                   sx={{
                     bgcolor: "white",
                     color: "primary.main",
+                    whiteSpace: "nowrap",
                     "&:hover": {
                       bgcolor: "grey.100",
                     },

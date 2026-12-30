@@ -48,13 +48,14 @@ interface SortablePerformance {
   time: string | null;
 }
 
-// Most recent time of day first, unknown last
+// Earliest time of day first, unknown last
 function timeRank(time: string | null) {
-  return time === "evening" ? 0 : time === "matinee" ? 1 : 2;
+  return time === "matinee" ? 0 : time === "evening" ? 1 : 2;
 }
 
-// Sorts most recent first. Performances missing part of their date go at the
-// end of the period that is known (month, year, or the whole list), A to Z.
+// Sorts by most recent year, then January to December within each year.
+// Performances missing part of their date go at the end of the period that is
+// known (month, year, or the whole list), A to Z.
 export function comparePerformances(
   a: SortablePerformance,
   b: SortablePerformance
@@ -65,13 +66,14 @@ export function comparePerformances(
     if (aParts[i] === bParts[i]) continue;
     if (!aParts[i]) return 1;
     if (!bParts[i]) return -1;
-    return bParts[i].localeCompare(aParts[i]);
+    const ascending = aParts[i].localeCompare(bParts[i]);
+    return i === 0 ? -ascending : ascending;
   }
 
   const byTime = timeRank(a.time) - timeRank(b.time);
   const byName = a.showName.localeCompare(b.showName, "en");
   const isFullDate = aParts.length === 3;
-  return (isFullDate ? byTime || byName : byName || byTime) || b.id - a.id;
+  return (isFullDate ? byTime || byName : byName || byTime) || a.id - b.id;
 }
 
 // Validates the user-editable fields of a performance

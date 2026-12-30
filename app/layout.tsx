@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
+import { DM_Sans } from "next/font/google";
 import "./globals.css";
+import AppTheme from "@/components/AppTheme";
 import Navbar from "@/components/Navbar";
 import { auth } from "@/auth";
+
+const dmSans = DM_Sans({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-dm-sans",
+});
 
 export const metadata: Metadata = {
   title: "Box Office Buddies",
@@ -16,10 +23,12 @@ export default async function RootLayout({
   const session = await auth();
 
   return (
-    <html lang="en">
+    <html lang="en" className={dmSans.variable}>
       <body>
-        <Navbar user={session?.user} />
-        {children}
+        <AppTheme>
+          <Navbar user={session?.user} />
+          {children}
+        </AppTheme>
       </body>
     </html>
   );
