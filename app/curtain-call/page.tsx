@@ -1,6 +1,7 @@
 import { auth } from "@/auth";
 import MonthlyShowsChart from "@/components/MonthlyShowsChart";
 import RushAndLottery from "@/components/RushAndLottery";
+import TimeAtTheatre from "@/components/TimeAtTheatre";
 import TonyAwards from "@/components/TonyAwards";
 import {
   comparePerformances,
@@ -93,6 +94,7 @@ export default async function CurtainCallPage() {
           format: true,
           tier: true,
           locationName: true,
+          totalMinutes: true,
         },
       },
     },
@@ -179,7 +181,7 @@ export default async function CurtainCallPage() {
                 component="h2"
                 sx={{ opacity: 0.7, mb: 1 }}
               >
-                {section.heading}
+                {section.heading}: {section.shows.length}
               </Typography>
               <Stack component="ul" spacing={1}>
                 {section.shows.map((show) => {
@@ -203,17 +205,20 @@ export default async function CurtainCallPage() {
               </Stack>
             </Box>
           ))}
-          <MonthlyShowsChart
-            months={groupByMonth(dated)}
-            unknownMonthCount={
-              dated.filter(({ date }) => date?.length === 4).length
-            }
+          <TimeAtTheatre
+            runtimes={performances.map(({ show }) => show.totalMinutes)}
           />
           <RushAndLottery
             rush={seenShowsBy("rush")}
             lottery={seenShowsBy("lottery")}
           />
           <TonyAwards seen={seenTonyShows} />
+          <MonthlyShowsChart
+            months={groupByMonth(dated)}
+            unknownMonthCount={
+              dated.filter(({ date }) => date?.length === 4).length
+            }
+          />
         </>
       )}
     </Container>
