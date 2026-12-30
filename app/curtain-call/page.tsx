@@ -1,5 +1,11 @@
 import { auth } from "@/auth";
-import { formatCounts } from "@/lib/performances";
+import MonthlyShowsChart from "@/components/MonthlyShowsChart";
+import RushAndLottery from "@/components/RushAndLottery";
+import {
+  comparePerformances,
+  formatCounts,
+  toPartialDate,
+} from "@/lib/performances";
 import { prisma } from "@/lib/prisma";
 import { TYPE_OPTIONS, compareShows, getLabel } from "@/lib/shows";
 import Box from "@mui/material/Box";
@@ -25,6 +31,35 @@ function formatTitle(name?: string | null) {
   return `${firstName}${/s$/i.test(firstName) ? "'" : "'s"} ${title}`;
 }
 
+interface DatedPerformance {
+  id: number;
+  showName: string;
+  date: string | null; // YYYY, YYYY-MM or YYYY-MM-DD
+}
+
+// All twelve months, each with its performances in the given order
+function groupByMonth(performances: DatedPerformance[]) {
+  const format = (date: string, options: Intl.DateTimeFormatOptions) =>
+    new Date(date).toLocaleDateString("en-US", { timeZone: "UTC", ...options });
+
+  return Array.from({ length: 12 }, (_, index) => {
+    const month = `${YEAR}-${String(index + 1).padStart(2, "0")}`;
+    return {
+      name: format(month, { month: "long" }),
+      performances: performances
+        .filter(({ date }) => date?.startsWith(month))
+        .map(({ id, showName, date }) => ({
+          id,
+          showName,
+          day:
+            date?.length === 10
+              ? format(date, { month: "short", day: "numeric" })
+              : null,
+        })),
+    };
+  });
+}
+
 export default async function CurtainCallPage() {
   const session = await auth();
   const userId = session?.user?.id;
@@ -43,7 +78,12 @@ export default async function CurtainCallPage() {
       date: { gte: new Date(`${YEAR}-01-01`), lt: new Date(`${YEAR + 1}-01-01`) },
     },
     select: {
+      id: true,
       showId: true,
+      date: true,
+      datePrecision: true,
+      time: true,
+      purchaseMethod: true,
       show: {
         select: {
           id: true,
@@ -70,6 +110,30 @@ export default async function CurtainCallPage() {
       (show) => (getLabel(TYPE_OPTIONS, show.format) ?? OTHER_TYPE) === type
     ),
   })).filter((section) => section.shows.length > 0);
+
+  // In the same order as the sections
+  const seenShowsBy = (purchaseMethod: string) =>
+    sections
+      .flatMap((section) => section.shows)
+      .map(({ id, showName }) => ({
+        id,
+        showName,
+        count: performances.filter(
+          (performance) =>
+            performance.showId === id &&
+            performance.purchaseMethod === purchaseMethod
+        ).length,
+      }))
+      .filter(({ count }) => count > 0);
+
+  const dated = performances
+    .map(({ id, show, date, datePrecision, time }) => ({
+      id,
+      showName: show.showName,
+      date: toPartialDate(date, datePrecision),
+      time,
+    }))
+    .sort(comparePerformances);
 
   return (
     <Container sx={{ py: 4 }}>
@@ -116,6 +180,16 @@ export default async function CurtainCallPage() {
               </Stack>
             </Box>
           ))}
+          <MonthlyShowsChart
+            months={groupByMonth(dated)}
+            unknownMonthCount={
+              dated.filter(({ date }) => date?.length === 4).length
+            }
+          />
+          <RushAndLottery
+            rush={seenShowsBy("rush")}
+            lottery={seenShowsBy("lottery")}
+          />
         </>
       )}
     </Container>
