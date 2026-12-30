@@ -2,10 +2,10 @@
 
 import Box from "@mui/material/Box";
 import Chip from "@mui/material/Chip";
-import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
+import GlassCard from "./GlassCard";
 import { CATEGORY_OPTIONS, TYPE_OPTIONS } from "@/lib/shows";
 
 interface ChipFilterProps {
@@ -65,7 +65,7 @@ export default function ShowFilters({
   onCategoriesChange,
 }: ShowFiltersProps) {
   return (
-    <Paper variant="outlined" sx={{ p: 2 }}>
+    <GlassCard sx={{ p: 2 }}>
       <Stack spacing={2}>
         <TextField
           label="Search shows"
@@ -88,6 +88,6 @@ export default function ShowFilters({
           onChange={onCategoriesChange}
         />
       </Stack>
-    </Paper>
+    </GlassCard>
   );
 }

@@ -2,7 +2,7 @@ import type { Show } from "@prisma/client";
 
 export type ListedShow = Pick<
   Show,
-  "id" | "showName" | "showImageUrl" | "format" | "tier"
+  "id" | "showName" | "showImageUrl" | "format" | "tier" | "locationName"
 >;
 
 interface FilterOption {
@@ -24,6 +24,10 @@ export const TYPE_OPTIONS: FilterOption[] = [
   { label: "Play", values: ["play"] },
   { label: "Concert/Other", values: ["concert", "special"] },
 ];
+
+export function getLabel(options: FilterOption[], value: string) {
+  return options.find((option) => option.values.includes(value))?.label;
+}
 
 function rank(options: FilterOption[], value: string) {
   const index = options.findIndex((option) => option.values.includes(value));

@@ -1899,44 +1899,21 @@
     "company": "Perelman Performing Arts Center",
     "first_preview": "2025-11-23",
     "opening": "2025-12-04",
-    "closing": "2026-01-04",
-    "performance_dates": [],
-    "closing_is_scheduled": false,
-    "source_urls": [
-      "https://playbill.com/production/a-christmas-carol-off-broadway-perelman-performing-arts-center-2025"
-    ],
-    "needs_review": false,
-    "review_note": null,
-    "show_minutes": 105,
-    "intermission_minutes": 15,
-    "total_minutes": 120,
-    "intermission_is_estimated": true,
-    "runtime_source_urls": [
-      "https://playbill.com/production/a-christmas-carol-off-broadway-perelman-performing-arts-center-2025"
-    ]
-  },
-  {
-    "title": "A Christmas Carol",
-    "slug": "a-christmas-carol",
-    "category": "off_broadway",
-    "type": "play",
-    "venue": "Perelman Performing Arts Center",
-    "company": "Perelman Performing Arts Center",
-    "first_preview": "2026-11-20",
-    "opening": "2026-12-03",
     "closing": "2027-01-03",
     "performance_dates": [],
     "closing_is_scheduled": true,
     "source_urls": [
+      "https://playbill.com/production/a-christmas-carol-off-broadway-perelman-performing-arts-center-2025",
       "https://playbill.com/production/a-christmas-carol-off-broadway-perelman-performing-arts-center-2026"
     ],
     "needs_review": false,
-    "review_note": null,
+    "review_note": "Combined runs: 2025-11-23 to 2026-01-04; 2026-11-20 to 2027-01-03",
     "show_minutes": 105,
     "intermission_minutes": 15,
     "total_minutes": 120,
     "intermission_is_estimated": true,
     "runtime_source_urls": [
+      "https://playbill.com/production/a-christmas-carol-off-broadway-perelman-performing-arts-center-2025",
       "https://playbill.com/production/a-christmas-carol-off-broadway-perelman-performing-arts-center-2026"
     ]
   },
@@ -3543,44 +3520,21 @@
     "company": null,
     "first_preview": "2026-01-08",
     "opening": "2026-01-12",
-    "closing": "2026-02-22",
-    "performance_dates": [],
-    "closing_is_scheduled": false,
-    "source_urls": [
-      "https://playbill.com/production/going-bacharach-off-broadway-marjorie-s-deane-little-theater-the-west-side-y-2026"
-    ],
-    "needs_review": false,
-    "review_note": null,
-    "show_minutes": 105,
-    "intermission_minutes": 15,
-    "total_minutes": 120,
-    "intermission_is_estimated": true,
-    "runtime_source_urls": [
-      "https://www.newyorktheatreguide.com/show/46086-going-bacharach-the-songs-of-an-icon"
-    ]
-  },
-  {
-    "title": "Going Bacharach",
-    "slug": "going-bacharach",
-    "category": "off_broadway",
-    "type": "musical",
-    "venue": "Marjorie S. Deane Little Theater @ The West Side Y",
-    "company": null,
-    "first_preview": "2026-09-09",
-    "opening": "2026-09-16",
     "closing": "2026-11-29",
     "performance_dates": [],
     "closing_is_scheduled": false,
     "source_urls": [
+      "https://playbill.com/production/going-bacharach-off-broadway-marjorie-s-deane-little-theater-the-west-side-y-2026",
       "https://playbill.com/production/going-bacharach-off-broadway-marjorie-s-deane-little-theater-the-west-side-y-2026-2"
     ],
     "needs_review": false,
-    "review_note": null,
+    "review_note": "Combined runs: 2026-01-08 to 2026-02-22; 2026-09-09 to 2026-11-29",
     "show_minutes": 105,
     "intermission_minutes": 15,
     "total_minutes": 120,
     "intermission_is_estimated": true,
     "runtime_source_urls": [
+      "https://www.newyorktheatreguide.com/show/46086-going-bacharach-the-songs-of-an-icon",
       "https://playbill.com/production/going-bacharach-off-broadway-marjorie-s-deane-little-theater-the-west-side-y-2026-2"
     ]
   },
@@ -5139,14 +5093,15 @@
     "company": null,
     "first_preview": "2026-04-19",
     "opening": "2026-05-10",
-    "closing": "2026-05-31",
+    "closing": "2026-11-29",
     "performance_dates": [],
     "closing_is_scheduled": false,
     "source_urls": [
-      "https://playbill.com/production/othello-off-broadway-the-west-end-theatre-2026"
+      "https://playbill.com/production/othello-off-broadway-the-west-end-theatre-2026",
+      "https://playbill.com/production/othello-off-broadway-the-west-end-theatre-2026-2"
     ],
     "needs_review": false,
-    "review_note": null,
+    "review_note": "Combined runs: 2026-04-19 to 2026-05-31; 2026-11-07 to 2026-11-29",
     "show_minutes": null,
     "intermission_minutes": null,
     "total_minutes": 180,
@@ -5154,29 +5109,6 @@
     "runtime_source_urls": [
       "https://exeuntnyc.com/reviews/review-othello-at-west-end-theatre/"
     ]
-  },
-  {
-    "title": "Othello",
-    "slug": "othello",
-    "category": "off_broadway",
-    "type": "play",
-    "venue": "The West End Theatre",
-    "company": null,
-    "first_preview": "2026-11-07",
-    "opening": "2026-11-07",
-    "closing": "2026-11-29",
-    "performance_dates": [],
-    "closing_is_scheduled": false,
-    "source_urls": [
-      "https://playbill.com/production/othello-off-broadway-the-west-end-theatre-2026-2"
-    ],
-    "needs_review": false,
-    "review_note": null,
-    "show_minutes": null,
-    "intermission_minutes": null,
-    "total_minutes": null,
-    "intermission_is_estimated": false,
-    "runtime_source_urls": []
   },
   {
     "title": "Other Bodies",

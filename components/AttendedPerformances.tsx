@@ -3,7 +3,6 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import Box from "@mui/material/Box";
-import Card from "@mui/material/Card";
 import CardActions from "@mui/material/CardActions";
 import CardContent from "@mui/material/CardContent";
 import IconButton from "@mui/material/IconButton";
@@ -12,6 +11,7 @@ import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
 import DeleteIcon from "@mui/icons-material/Delete";
 import EditIcon from "@mui/icons-material/Edit";
+import GlassCard from "./GlassCard";
 import LogPerformanceDialog, { LoggedPerformance } from "./LogPerformanceDialog";
 import RemovePerformanceDialog from "./RemovePerformanceDialog";
 
@@ -87,7 +87,7 @@ export default function AttendedPerformances({
                 ? `${performance.showName}, ${when}`
                 : performance.showName;
               return (
-                <Card
+                <GlassCard
                   key={performance.id}
                   sx={{
                     display: "flex",
@@ -123,7 +123,7 @@ export default function AttendedPerformances({
                       </IconButton>
                     </Tooltip>
                   </CardActions>
-                </Card>
+                </GlassCard>
               );
             })}
           </Stack>

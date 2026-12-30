@@ -85,12 +85,12 @@ export default function AllShowCards() {
               : `${visibleShows.length} ${visibleShows.length === 1 ? "show" : "shows"}`}
         </Typography>
         {(query || types.length > 0 || categories.length > 0) && (
-          <Button size="small" onClick={clearAll}>
+          <Button size="small" color="inherit" onClick={clearAll}>
             Clear all
           </Button>
         )}
       </Stack>
-      <Grid container spacing={1}>
+      <Grid container spacing={2.5}>
         {visibleShows.map((show) => (
           <Grid item key={show.id} xs={12} sm={6} md={4}>
             <ShowCard show={show} />
