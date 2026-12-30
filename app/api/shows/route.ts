@@ -3,7 +3,10 @@ import { NextResponse } from "next/server";
 
 export async function GET() {
   try {
-    const shows = await prisma.show.findMany();
+    const shows = await prisma.show.findMany({
+      omit: { importKey: true, importedData: true },
+      orderBy: { showName: "asc" },
+    });
     return NextResponse.json(shows);
   } catch (error) {
     console.error("Error fetching shows:", error);

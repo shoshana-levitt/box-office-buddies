@@ -1,53 +1,13 @@
-const { PrismaClient } = require("@prisma/client");
+import { PrismaClient } from "@prisma/client";
+import { runImport } from "./import-shows";
 
 const prisma = new PrismaClient();
 
-async function main() {
-  // Clear existing records (optional)
-  await prisma.performance.deleteMany({});
-  await prisma.userShowPreference.deleteMany({});
-  await prisma.show.deleteMany({});
-  await prisma.follow.deleteMany({});
-  await prisma.user.deleteMany({});
-
-  // Seed shows
-  const shows = [
-    {
-      showName: "Hamilton",
-      showImageUrl: "url",
-      format: "musical",
-      tier: "broadway",
-      locationName: "Richard Rodgers Theatre",
-      locationAddress: "226 W 46th St, New York, NY 10036",
-      isCurrentlyRunning: true,
-      hasInPersonRush: true,
-    },
-    {
-      showName: "Wicked",
-      showImageUrl: "url",
-      format: "musical",
-      tier: "broadway",
-      locationName: "Gershwin Theatre",
-      locationAddress: "222 W 51st St, New York, NY 10019",
-      isCurrentlyRunning: true,
-      hasInPersonRush: true,
-    },
-  ];
-
-  for (const show of shows) {
-    await prisma.show.create({
-      data: show,
-    });
-  }
-
-  console.log("Database has been seeded");
-}
-
-main()
+// Loads the real shows. Existing data is never deleted, so this is safe to rerun.
+runImport(prisma, true)
+  .then(() => console.log("Database has been seeded"))
   .catch((e) => {
     console.error(e);
-    process.exit(1);
+    process.exitCode = 1;
   })
-  .finally(async () => {
-    await prisma.$disconnect();
-  });
+  .finally(() => prisma.$disconnect());

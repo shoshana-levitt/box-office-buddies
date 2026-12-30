@@ -79,22 +79,36 @@ model Follow {
 }
 
 model Show {
-  id                Int                   @id @default(autoincrement()) @map("show_id")
-  showName          String                @map("show_name")
-  showImageUrl      String?               @map("show_image_url")
-  format            String                // play or musical
-  tier              String                // broadway, off-broadway
-  locationName      String                @map("location_name")
-  locationAddress   String                @map("location_address")
-  isCurrentlyRunning Boolean              @map("is_currently_running")
-  previewDate       DateTime?             @map("preview_date")
-  openingDate       DateTime?             @map("opening_date")
-  closingDate       DateTime?             @map("closing_date")
-  hasInPersonRush   Boolean               @map("has_in_person_rush")
+  id                 Int        @id @default(autoincrement()) @map("show_id")
+  showName           String     @map("show_name")
+  slug               String?
+  showImageUrl       String?    @map("show_image_url")
+  format             String // play, musical, concert or special
+  tier               String // broadway, off_broadway, encores, city_center or concert_event
+  company            String?
+  locationName       String     @map("location_name")
+  locationAddress    String?    @map("location_address")
+  isCurrentlyRunning Boolean?   @map("is_currently_running")
+  previewDate        DateTime?  @map("preview_date") @db.Date
+  openingDate        DateTime?  @map("opening_date") @db.Date
+  closingDate        DateTime?  @map("closing_date") @db.Date
+  closingIsScheduled Boolean    @default(false) @map("closing_is_scheduled") // closing date was still in the future when imported
+  performanceDates   DateTime[] @map("performance_dates") @db.Date // set for one-night and short events
+  hasInPersonRush    Boolean?   @map("has_in_person_rush")
+
+  // Runtime in minutes, empty when no runtime was published
+  showMinutes             Int?    @map("show_minutes") // the show itself, without intermission
+  intermissionMinutes     Int?    @map("intermission_minutes") // all intermissions together, 0 if none
+  totalMinutes            Int?    @map("total_minutes") // showMinutes + intermissionMinutes
+  intermissionIsEstimated Boolean @default(false) @map("intermission_is_estimated") // counted as 15 minutes each
+
+  // Used only by prisma/import-shows.ts
+  importKey    String? @unique @map("import_key") // slug|venue|first performance date
+  importedData Json?   @map("imported_data") // values last written by the importer, used to spot manual edits
 
   // Relationships
-  userPreferences   UserShowPreference[]
-  performances      Performance[]
+  userPreferences UserShowPreference[]
+  performances    Performance[]
 
   @@map("shows")
 }

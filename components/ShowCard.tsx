@@ -16,7 +16,7 @@ interface ShowCardProps {
   show: ShowCardShow;
 }
 
-export default function ShowCard({ show }: ShowCardProps) {
+function ShowCard({ show }: ShowCardProps) {
   const [logOpen, setLogOpen] = React.useState(false);
 
   return (
@@ -46,3 +46,6 @@ export default function ShowCard({ show }: ShowCardProps) {
     </Card>
   );
 }
+
+// Skips redrawing unchanged cards while the list is searched
+export default React.memo(ShowCard);
