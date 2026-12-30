@@ -100,10 +100,8 @@ export default async function CurtainCallPage() {
 
   const tonyNominations = await prisma.tonyNomination.findMany({
     where: { year: YEAR },
-    select: { productionName: true, showId: true, won: true },
+    select: { showId: true, won: true },
   });
-  const countProductions = (nominations: typeof tonyNominations) =>
-    new Set(nominations.map(({ productionName }) => productionName)).size;
 
   const timesSeen = new Map<number, number>();
   for (const { showId } of performances) {
@@ -208,13 +206,7 @@ export default async function CurtainCallPage() {
             rush={seenShowsBy("rush")}
             lottery={seenShowsBy("lottery")}
           />
-          <TonyAwards
-            nominatedTotal={countProductions(tonyNominations)}
-            winnerTotal={countProductions(
-              tonyNominations.filter(({ won }) => won)
-            )}
-            seen={seenTonyShows}
-          />
+          <TonyAwards seen={seenTonyShows} />
         </>
       )}
     </Container>
